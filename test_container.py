@@ -1,9 +1,7 @@
-"""
-Lab 1: The Typed Script -- verification suite.
-
-Run: python test_container.py
-Prints the Success Token only if every check below passes.
-"""
+# Lab 1: The Typed Script - verification suite.
+#
+# Run: python test_container.py
+# Prints the Success Token only if every check below passes.
 
 import base64
 import hashlib
@@ -14,22 +12,22 @@ from container import TypedContainer
 ASSIGNMENT_ID = "LAB01"
 
 
-def get_student_id() -> str:
-    """Prompt for the student's USI username; baked into the Success Token
-    so a copied/shared token decodes to someone else's name, not yours."""
+def get_student_id():
+    # Prompt for the student's USI username; baked into the Success Token
+    # so a copied/shared token decodes to someone else's name, not yours.
     student_id = input("Enter your USI username (e.g. cwill): ").strip()
     while not student_id:
         student_id = input("Username cannot be blank. Enter your USI username: ").strip()
     return student_id
 
 
-def generate_token(assignment_id: str, student_id: str) -> str:
+def generate_token(assignment_id, student_id):
     digest = hashlib.sha256(f"CS311-{assignment_id}-{student_id}-VERIFIED".encode()).hexdigest()[:16]
     raw = f"CS311|{assignment_id}|{student_id}|PASS|{digest}"
     return base64.b64encode(raw.encode()).decode()
 
 
-def print_success_banner(assignment_id: str) -> None:
+def print_success_banner(assignment_id):
     student_id = get_student_id()
     token = generate_token(assignment_id, student_id)
     print("\n" + "=" * 60)
@@ -40,16 +38,16 @@ def print_success_banner(assignment_id: str) -> None:
     print("=" * 60 + "\n")
 
 
-def check(label: str, condition: bool, failures: list) -> None:
+def check(label, condition, failures):
     status = "PASS" if condition else "FAIL"
     print(f"  [{status}] {label}")
     if not condition:
         failures.append(label)
 
 
-def main() -> int:
-    failures: list = []
-    c: TypedContainer = TypedContainer()
+def main():
+    failures = []
+    c = TypedContainer()
 
     print("Running TypedContainer verification suite...\n")
 
